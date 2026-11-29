@@ -25,8 +25,7 @@ def main():
         if value == upper and key not in solution:
             solution.append(key)
 
-    sorted_solution_list = sorted("".join(solution))
-    sorted_solution = "".join(sorted_solution_list)
-    print(sorted_solution)
+    solution.sort()
+    print("".join(solution))
 
 main()
