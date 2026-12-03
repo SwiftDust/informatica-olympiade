@@ -12,27 +12,18 @@ def main():
     starting_position: tuple[int, int] = (int(x) - 1, int(y) - 1)
     positions_to_check: list[tuple[int, int]] = [starting_position]
     starting_colour: str = grid[int(x) - 1][int(y) - 1]
-    visited: list[tuple] = []
-    i = 0
+    grid[int(x) - 1][int(y) - 1] = t
 
-    while i < len(positions_to_check):
+    while positions_to_check and t != starting_colour:
+        r, c = positions_to_check.pop()
         for position in perpendicular:
-            r = positions_to_check[i][0] + position[0]
-            c = positions_to_check[i][1] + position[1]
-            check_colour = grid[r][c]
-            is_coloured: list[bool] = []
-            if check_colour == starting_colour:
-                grid[r][c] = t
-                is_coloured.append(True)
-                new_position_to_check = (r, c)
-                if new_position_to_check not in positions_to_check and new_position_to_check not in visited:
-                    positions_to_check.append(new_position_to_check)
-                    visited.append((r, c))
-            else:
-                is_coloured.append(False)
-
-            if is_coloured == [False] * 4: break
-        i += 1
+            coord_x = r + position[0]
+            coord_y = c + position[1]
+            if 0 <= coord_x < int(rows) and 0 <= coord_y < int(columns):
+                    check_colour = grid[coord_x][coord_y]
+                    if check_colour == starting_colour:
+                        grid[coord_x][coord_y] = t
+                        positions_to_check.append((coord_x, coord_y))
 
     for row in grid:
         print("".join(row))
