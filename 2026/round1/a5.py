@@ -31,8 +31,6 @@ def main():
             else:
                 is_coloured.append(False)
 
-            positions_to_check.pop()
-
             if is_coloured == [False] * 4: break
         i += 1
 
