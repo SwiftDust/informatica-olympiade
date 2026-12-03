@@ -3,7 +3,7 @@ to_pos: str = input()
 
 ROWS = "87654321"
 COLUMNS = "abcdefgh"
-checkboard = [[0 for _ in range(8)] for _ in range(8)]
+checkboard = [["" for _ in range(8)] for _ in range(8)]
 legal_moves = [(-1, -2), (-1, 2), (1, -2), (1, 2), (2, 1), (2, -1), (-2, 1), (-2, -1)]
 
 for i in range(8):
@@ -21,11 +21,11 @@ def main():
         next_moves: list[str] = []
         for i in range(len(previous_moves)):
             for j in range(len(legal_moves)):
-                new_pos = position_by_distance(previous_moves[i], legal_moves[j])  
+                new_pos = position_by_distance(previous_moves[i], legal_moves[j])
                 if new_pos == "invalid": continue
                 if new_pos in visited: continue
                 if new_pos == to_pos: field_found = True; break
-    
+
                 visited.add(new_pos)
                 next_moves.append(new_pos)
             if field_found: break
