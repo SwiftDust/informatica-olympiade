@@ -12,6 +12,7 @@ def main():
     starting_position: tuple[int, int] = (int(x) - 1, int(y) - 1)
     positions_to_check: list[tuple[int, int]] = [starting_position]
     starting_colour: str = grid[int(x) - 1][int(y) - 1]
+    visited: list[tuple] = []
     i = 0
 
     while i < len(positions_to_check):
@@ -23,11 +24,14 @@ def main():
             if check_colour == starting_colour:
                 grid[r][c] = t
                 is_coloured.append(True)
-                new_position_to_check = positions_to_check[i][0] + position[0], positions_to_check[i][1] + position[1]
-                if new_position_to_check not in positions_to_check:
+                new_position_to_check = (r, c)
+                if new_position_to_check not in positions_to_check and new_position_to_check not in visited:
                     positions_to_check.append(new_position_to_check)
+                    visited.append((r, c))
             else:
                 is_coloured.append(False)
+
+            positions_to_check.pop()
 
             if is_coloured == [False] * 4: break
         i += 1
